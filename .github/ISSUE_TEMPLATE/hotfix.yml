@@ -1,0 +1,69 @@
+name: 🔥 Hotfix
+description: Production-urgent bug. Site down / data loss / blocks customers. Skips Release planning, goes straight to In Progress.
+title: "[hotfix] "
+labels: ["type:bug", "hotfix"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is the fast path.** After opening, paste the issue link in the **Teams chat** so everyone sees it immediately.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What's broken in production?
+      placeholder: e.g. credentry.com returns 500 on every /solutions/* page.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "P0 — site down / data loss"
+        - "P1 — major broken flow, no workaround"
+      default: 1
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Customer impact
+      description: How many users? Which ones? Workaround available?
+      placeholder: e.g. ~50 daily visitors hitting solution pages, no workaround.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Visit https://credentry.com/solutions/security
+        2. Page returns 500
+        3. Started ~14:30 AWST today
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment + first seen
+      placeholder: |
+        - URL: ...
+        - Browser: any / Chrome / specific
+        - First seen at: 14:30 AWST 2026-05-06
+        - First reported by: customer name / monitoring alert
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback plan (if no fix in 30 min)
+      description: How do we get back to a working state if a fix isn't ready quickly?
+      placeholder: e.g. `kubectl rollout undo deployment/credentry-website -n credentry-website-prod` — reverts to previous image.
+    validations:
+      required: true

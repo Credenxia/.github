@@ -1,0 +1,62 @@
+name: 🧹 Chore
+description: Non-shippable maintenance — config tweaks, refactors with no behaviour change, dependency updates, docs. No tester step.
+title: "[chore] "
+labels: ["type:chore", "skip-test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Chores **skip the In Test column** — dev moves directly from In Progress → Done. If the change has any user-visible behaviour, use `feature` or `bug` instead.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - "Config — environment vars, feature flags, infra config"
+        - "Refactor — code reshape with no behaviour change"
+        - "Deps — package upgrades, security patches"
+        - "Build / CI — pipelines, GitHub Actions, Dockerfile"
+        - "Docs — README, internal docs, comments"
+        - "Other"
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What's changing?
+      placeholder: e.g. Bump @types/node from 20.11.5 to 20.12.0 to silence TS2740 errors.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      placeholder: 1-2 sentences. Skip if obvious.
+
+  - type: textarea
+    id: verify
+    attributes:
+      label: How to verify (dev only)
+      description: How does the dev confirm nothing broke? Build / typecheck / smoke.
+      placeholder: |
+        - [ ] `npm run typecheck` clean
+        - [ ] `npm run build` succeeds
+        - [ ] Site still loads on tst.credentry.com.au
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - "XS (< 1h)"
+        - "S (1–4h)"
+        - "M (½–1 day)"
+      default: 0
+    validations:
+      required: true

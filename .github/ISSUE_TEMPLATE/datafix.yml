@@ -1,0 +1,83 @@
+name: 🛠️ Datafix
+description: One-off correction to data — DB rows, config values, stuck queues. No shipping, no tester step.
+title: "[datafix] "
+labels: ["type:datafix", "skip-test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for data-level corrections only. **Datafixes skip the In Test column** — dev moves directly from In Progress → Done after self-verifying. If the issue includes a code change, use the `feature` or `bug` template instead.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What data is wrong?
+      placeholder: e.g. 12 user records have email = NULL after the import on 2026-05-04.
+    validations:
+      required: true
+
+  - type: textarea
+    id: should
+    attributes:
+      label: What it should be
+      placeholder: e.g. each user's email column should hold the value from the original CSV upload.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: How many records / which environment / which table?
+      placeholder: |
+        - Records: ~12
+        - Environment: prod
+        - Table: visitors.users
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: Fix plan
+      description: SQL or steps. Always paste a SELECT first to confirm the affected set.
+      placeholder: |
+        ```sql
+        -- 1. Verify count first:
+        SELECT COUNT(*) FROM visitors.users WHERE email IS NULL;
+
+        -- 2. Apply fix:
+        UPDATE visitors.users
+           SET email = original_csv.email
+          FROM original_csv
+         WHERE visitors.users.id = original_csv.id
+           AND visitors.users.email IS NULL;
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback plan
+      description: How to undo if the fix breaks more than it solves.
+      placeholder: |
+        Take a snapshot of affected rows before applying fix. Restore via INSERT / UPDATE if rollback needed.
+        ```sql
+        CREATE TABLE backup_users_2026_05_06 AS
+        SELECT * FROM visitors.users WHERE email IS NULL;
+        ```
+    validations:
+      required: true
+
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options:
+        - "Production"
+        - "Nonprod / staging"
+        - "Both"
+      default: 0
+    validations:
+      required: true

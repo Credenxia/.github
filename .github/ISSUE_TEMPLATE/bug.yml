@@ -1,0 +1,71 @@
+name: 🐞 Bug
+description: Something is broken or behaving wrong. One bug = one issue.
+title: "[bug] "
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for bugs. One bug per issue — if you found three issues while testing, open three issues.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What's broken?
+      description: One or two sentences describing the bug.
+      placeholder: e.g. Dark mode toggle doesn't persist after page reload — site reverts to light mode.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact sequence so anyone can reproduce.
+      placeholder: |
+        1. Open https://tst.credentry.com.au in Chrome
+        2. Click the moon icon in the top-right header to enable dark mode
+        3. Refresh the page (Cmd+R)
+        4. Observe: site renders in light mode, ignoring previous selection
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      placeholder: Site should remain in dark mode across reloads until user toggles back.
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Browser, OS, viewport size, URL, etc.
+      placeholder: |
+        - URL: https://tst.credentry.com.au
+        - Browser: Chrome 126 / Safari 17 / Firefox 122
+        - OS: macOS 14.5
+        - Viewport: 1440×900 / 375×667 (iPhone)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "P0 — site down / data loss / blocks cutover"
+        - "P1 — major broken flow, no workaround"
+        - "P2 — broken with workaround"
+        - "P3 — cosmetic / polish"
+      default: 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / logs
+      description: Drag in screenshots or paste console error / network log if relevant.

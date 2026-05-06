@@ -1,0 +1,80 @@
+name: 🟢 Feature / story
+description: New work — feature, page, content, integration. One story sized so a tester can validate it independently.
+title: "[feat] "
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for new work. Keep the issue **one story** — small enough that a single tester can validate it in isolation. If acceptance criteria below grow past 5–6 items, split into multiple issues.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences. What is this and why does it exist?
+      placeholder: e.g. Add a /pricing page with three tiers + custom enterprise option, so prospects can self-qualify before a sales call.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Tickable, testable outcomes. Each one is something the tester can verify with a single check.
+      placeholder: |
+        - [ ] /pricing route renders at https://tst.credentry.com.au/pricing with HTTP 200
+        - [ ] Three tier cards render: Starter / Growth / Enterprise
+        - [ ] "Talk to sales" CTA on Enterprise card opens /contact?ref=pricing
+        - [ ] Page renders correctly in light + dark mode on mobile + desktop
+        - [ ] Lighthouse score ≥ 90 on Performance, Accessibility, SEO
+    validations:
+      required: true
+
+  - type: textarea
+    id: test-plan
+    attributes:
+      label: Test plan
+      description: Step-by-step how a tester verifies this works.
+      placeholder: |
+        1. Visit https://tst.credentry.com.au/pricing
+        2. Confirm three tier cards visible
+        3. Toggle light/dark mode (header sun/moon icon), confirm both render correctly
+        4. Resize browser to mobile (375px), confirm responsive layout
+        5. Click each tier's CTA, confirm it lands on the right destination
+        6. Run Lighthouse CI in Chrome DevTools, confirm scores
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: |
+        Time-on-task (not calendar time). If L or XL, consider splitting.
+      options:
+        - "XS (< 1h)"
+        - "S (1–4h)"
+        - "M (½–1 day)"
+        - "L (2–3 days, consider split)"
+        - "XL (> 3 days, MUST split)"
+      default: 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies / blockers
+      description: Other issues / PRs / external decisions this depends on. "None" if standalone.
+      placeholder: "None"
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Related issues, PRs, docs, designs, screenshots.
+      placeholder: |
+        - Related issue: #123
+        - Design ref: figma.com/...
+        - Doc: marketing/roadmap.md § Phase 2
