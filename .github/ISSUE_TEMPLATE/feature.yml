@@ -8,6 +8,8 @@ body:
       value: |
         Use this template for new work. Keep the issue **one story** — small enough that a single tester can validate it in isolation. If acceptance criteria below grow past 5–6 items, split into multiple issues.
 
+        **Size is set on the project board by a dev during triage**, not here. You don't need to estimate.
+
   - type: textarea
     id: summary
     attributes:
@@ -43,22 +45,6 @@ body:
         4. Resize browser to mobile (375px), confirm responsive layout
         5. Click each tier's CTA, confirm it lands on the right destination
         6. Run Lighthouse CI in Chrome DevTools, confirm scores
-    validations:
-      required: true
-
-  - type: dropdown
-    id: size
-    attributes:
-      label: Size
-      description: |
-        Time-on-task (not calendar time). If L or XL, consider splitting.
-      options:
-        - "XS (< 1h)"
-        - "S (1–4h)"
-        - "M (½–1 day)"
-        - "L (2–3 days, consider split)"
-        - "XL (> 3 days, MUST split)"
-      default: 2
     validations:
       required: true
 

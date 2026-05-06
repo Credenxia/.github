@@ -8,6 +8,8 @@ body:
       value: |
         Use this template for bugs. One bug per issue — if you found three issues while testing, open three issues.
 
+        **Size is set on the project board by a dev during triage**, not here. You don't need to estimate.
+
   - type: textarea
     id: what
     attributes:

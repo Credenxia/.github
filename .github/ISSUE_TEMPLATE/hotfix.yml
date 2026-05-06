@@ -8,6 +8,8 @@ body:
       value: |
         **This is the fast path.** After opening, paste the issue link in the **Teams chat** so everyone sees it immediately.
 
+        **Size is set on the project board by a dev during triage**, not here. Severity matters more for hotfixes.
+
   - type: textarea
     id: what
     attributes:
